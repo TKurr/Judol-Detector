@@ -5,18 +5,17 @@ import { OAuth2Client } from 'google-auth-library';
 
 const SCOPES = ['https://www.googleapis.com/auth/youtube.force-ssl'];
 const TOKEN_PATH = path.join(process.cwd(), 'token.json');
-const CREDENTIALS_PATH = path.join(process.cwd(), 'client_secret.json');
 
 let oauth2Client: OAuth2Client | null = null;
 
 export async function getAuthClient(): Promise<OAuth2Client> {
   if (oauth2Client) return oauth2Client;
 
-  const content = fs.readFileSync(CREDENTIALS_PATH, 'utf-8');
-  const credentials = JSON.parse(content);
-  const { client_secret, client_id, redirect_uris } = credentials.web;
+  const client_id = process.env.GOOGLE_CLIENT_ID!;
+  const client_secret = process.env.GOOGLE_CLIENT_SECRET!;
+  const redirect_uri = process.env.GOOGLE_REDIRECT_URI!;
 
-  const oAuth2Client = new google.auth.OAuth2(client_id, client_secret, redirect_uris[0]);
+  const oAuth2Client = new google.auth.OAuth2(client_id, client_secret, redirect_uri);
 
   if (fs.existsSync(TOKEN_PATH)) {
     const token = fs.readFileSync(TOKEN_PATH, 'utf-8');
@@ -41,6 +40,5 @@ export async function getAuthClient(): Promise<OAuth2Client> {
 }
 
 export async function saveToken(tokens: any): Promise<void> {
-  const tokenPath = path.join(process.cwd(), 'token.json');
-  fs.writeFileSync(tokenPath, JSON.stringify(tokens, null, 2));
+  fs.writeFileSync(TOKEN_PATH, JSON.stringify(tokens, null, 2));
 }
