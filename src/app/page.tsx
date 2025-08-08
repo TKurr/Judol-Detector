@@ -117,6 +117,26 @@ export default function Home() {
         />
 
         <div className="flex flex-wrap items-center gap-4">
+          <input type="file" accept=".txt" id="commentUpload" onChange={handleCommentUpload} className="hidden" />
+          <button
+            onClick={() => document.getElementById('commentUpload')?.click()}
+            className="bg-gray-300 text-black px-4 py-2 rounded hover:bg-gray-400 transition"
+          >
+            Upload Comment File
+          </button>
+          <span className="text-sm text-gray-700">{commentLines.length > 0 ? 'Comments uploaded' : 'No comments'}</span>
+        </div>
+
+        <button
+          onClick={handleInsert}
+          className="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 transition"
+        >
+          Insert Comments
+        </button>
+
+        <hr />
+
+        <div className="flex flex-wrap items-center gap-4">
           <input type="file" accept=".txt" id="keywordUpload" onChange={handleKeywordUpload} className="hidden" />
           <button
             onClick={() => document.getElementById('keywordUpload')?.click()}
@@ -143,26 +163,6 @@ export default function Home() {
             Delete Comments
           </button>
         </div>
-
-        <hr />
-
-        <div className="flex flex-wrap items-center gap-4">
-          <input type="file" accept=".txt" id="commentUpload" onChange={handleCommentUpload} className="hidden" />
-          <button
-            onClick={() => document.getElementById('commentUpload')?.click()}
-            className="bg-gray-300 text-black px-4 py-2 rounded hover:bg-gray-400 transition"
-          >
-            Upload Comment File
-          </button>
-          <span className="text-sm text-gray-700">{commentLines.length > 0 ? 'Comments uploaded' : 'No comments'}</span>
-        </div>
-
-        <button
-          onClick={handleInsert}
-          className="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 transition"
-        >
-          Insert Comments
-        </button>
 
         {comments.length > 0 && (
           <div className="mt-10 grid gap-4 max-w-3xl mx-auto w-auto flex flex-col items-center">
