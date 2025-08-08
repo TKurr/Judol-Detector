@@ -13,9 +13,7 @@ export async function getAuthClient(): Promise<OAuth2Client> {
 
   const client_id = process.env.GOOGLE_CLIENT_ID!;
   const client_secret = process.env.GOOGLE_CLIENT_SECRET!;
-  const rawRedirectUri = process.env.GOOGLE_REDIRECT_URI;
-  if (!rawRedirectUri) throw new Error('Missing GOOGLE_REDIRECT_URI env variable');
-  const redirect_uri = encodeURIComponent(rawRedirectUri);
+  const redirect_uri = process.env.GOOGLE_REDIRECT_URI!;
 
   const oAuth2Client = new google.auth.OAuth2(client_id, client_secret, redirect_uri);
 
