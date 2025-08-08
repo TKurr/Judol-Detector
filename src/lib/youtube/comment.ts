@@ -2,6 +2,7 @@ import { google, youtube_v3 } from 'googleapis';
 import { getAuthClient } from './auth';
 import { match } from '@/lib/algorithm/index';
 import type { AlgoName } from '@/lib/algorithm';
+import { normalizeUnicodeFonts } from '../normalizer';
 
 export async function insertComments(videoId: string, comments: string[]) {
   const auth = await getAuthClient();
@@ -42,13 +43,16 @@ export async function deleteMatchedComments(
   let deletedCount = 0;
 
   for (const thread of threads) {
-    const commentText = thread.snippet?.topLevelComment?.snippet?.textDisplay;
+    const commentTextRaw = thread.snippet?.topLevelComment?.snippet?.textDisplay;
 
-    if (typeof commentText !== 'string') continue;
+    if (typeof commentTextRaw !== 'string') continue;
 
-    const shouldDelete = keywords.some(keyword =>
-      match(commentText, keyword, algo)
-    );
+    const commentText = normalizeUnicodeFonts(commentTextRaw);
+
+    const shouldDelete = keywords.some((kw) => {
+      const keywordNorm = normalizeUnicodeFonts(kw);
+      return match(commentText, keywordNorm, algo);
+    });
 
     if (shouldDelete) {
       const commentId = thread.snippet?.topLevelComment?.id;
