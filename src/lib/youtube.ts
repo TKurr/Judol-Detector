@@ -11,7 +11,7 @@ export async function getCommentsForVideo(videoId: string, maxTotal = 500): Prom
     url.searchParams.set('key', API_KEY);
     url.searchParams.set('videoId', videoId);
     url.searchParams.set('part', 'snippet');
-    url.searchParams.set('maxResults', '100');
+    url.searchParams.set('maxResults', '500');
     if (pageToken) url.searchParams.set('pageToken', pageToken);
 
     const res = await fetch(url.toString());

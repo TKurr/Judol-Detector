@@ -1,37 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 2D-Shape-Side-Matching
 
-## Getting Started
+![main window](public/main.png)
 
-First, run the development server:
+Aplikasi berbasis web untuk mencocokkan bentuk 2D berdasarkan profil sisi mereka. Sistem ini mengekstraksi sisi dari gambar bentuk dan membandingkannya satu sama lain untuk menemukan kecocokan terbaik, meskipun gambar telah diputar atau dimodifikasi.
+
+## Fitur Program
+### Fitur utama
+- Upload dan simpan gambar bentuk untuk database pencocokan
+- Ekstraksi profil sisi gambar bentuk yang dipilih
+- Perbandingan profil sisi menggunakan *Weighted Levenshtein Distance*
+- Rotasi gambar otomatis untuk mendeteksi kecocokan dari berbagai sudut
+- Antarmuka web interaktif 
+
+#### Penting!! Rotation Step itu artinya langkah derajat rotasi sampai maksimum 360 (contoh : rotation step 10, artinya akan dicari side profile pada sudut rotasi 0, 10, 20, 30, ..., 350)
+
+### Bonus
+- Memerika keserupaan warna (color similarity) untuk menentukan shape mana yang paling cocok secara warna
+- Docker & Deploy dengan railway (cuma berhasil frontend, backend mabok)
+
+## Teknologi dan Framework
+
+- **Frontend:** Next.js, Tailwind CSS
+- **Backend:** FastAPI, SQLAlchemy, Python
+- **Database:** SQLite 
+
+## Screenshot Hasil Percobaan
+
+| Input 1 | Input 2 | Result |
+|--------|---------|----------------|
+| ![shape1](public/shape1.png) | ![shape2](public/shape2.png) | ![match](public/result1.png) |
+| ![shape1](public/shape3.png) | ![shape2](public/shape4.png) | ![match](public/result2.png) |
+| ![shape1](public/shape1.png) | ![shape2](public/shape3.png) | ![match](public/result-no.png) |
+
+## Cara Menjalankan Program
+
+### Pertama-tama, clone repository dulu
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/TKurr/2D-Shape-Side-Matching.git
+cd 2D-Shape-Side-Matching
+```
+### **Cara manual**
+### 1. Setup Backend
+
+```bash
+cd backend
+python -m venv venv
+source venv/Scripts/activate
+```
+Bila pertama kali menjalankan, lakukan command:
+```bash
+pip install -r requirements.txt
+```
+Lalu jalankan backend
+```bash
+uvicorn app.main:app --reload
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Setup Frontend
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cd frontend
+npm install
+npm run dev
+```
+Kelar
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
+### **Cara Docker**
+Pastikan sudah ada docker desktop dan dinyalakan
+```bash
+docker-compose up --build
+```
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# Judol-Detector
