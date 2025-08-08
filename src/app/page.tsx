@@ -34,11 +34,12 @@ export default function Home() {
     if (!file) return;
 
     const reader = new FileReader();
+
     reader.onload = (event) => {
       const lines = (event.target?.result as string)
-        .split('\n')
+        .split(';')
         .map((line) => line.trim())
-        .filter(Boolean);
+        .filter(line => line.length > 0);
       setCommentLines(lines);
     };
     reader.readAsText(file);
@@ -73,6 +74,7 @@ export default function Home() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ videoId, comments: commentLines }),
+        redirect: 'manual'
       });
       if (!res.ok) throw new Error();
       alert('Comments inserted successfully!');
@@ -88,6 +90,7 @@ export default function Home() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ videoId, keywords, algo: algorithm }),
+        redirect: 'manual'
       });
       if (!res.ok) throw new Error();
       alert('Comments deleted successfully!');
@@ -164,7 +167,7 @@ export default function Home() {
         {comments.length > 0 && (
           <div className="mt-10 grid gap-4 max-w-3xl mx-auto w-auto flex flex-col items-center">
             {comments.map((comment, i) => (
-              <CommentCard key={i} result={comment} />
+              <CommentCard key={i} result={comment} algorithm={algorithm} />
             ))}
           </div>
         )}
