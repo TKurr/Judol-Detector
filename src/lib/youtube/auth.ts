@@ -20,17 +20,12 @@ export async function getAuthClient(): Promise<OAuth2Client> {
   if (fs.existsSync(TOKEN_PATH)) {
     const token = fs.readFileSync(TOKEN_PATH, 'utf-8');
     oAuth2Client.setCredentials(JSON.parse(token));
-    oAuth2Client.on('tokens', (tokens) => {
-      if (tokens.refresh_token) {
-        saveToken({ ...oAuth2Client.credentials });
-      } else if (tokens.access_token) {
-        const current = JSON.parse(fs.readFileSync(TOKEN_PATH, 'utf-8'));
-        const updated = { ...current, access_token: tokens.access_token, expiry_date: tokens.expiry_date };
-        saveToken(updated);
-      }
-    });
   } else {
-    const authUrl = oAuth2Client.generateAuthUrl({ access_type: 'offline', scope: SCOPES, prompt: 'consent' });
+    const authUrl = oAuth2Client.generateAuthUrl({
+      access_type: 'offline',
+      scope: SCOPES,
+      prompt: 'consent',
+    });
     console.log('Authorize this app by visiting this url:', authUrl);
     throw new Error('No token found. Complete OAuth2 process first.');
   }

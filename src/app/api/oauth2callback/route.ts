@@ -1,37 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { google } from 'googleapis';
-import fs from 'fs';
-import path from 'path';
-
-const CREDENTIALS_PATH = path.join(process.cwd(), 'client_secret.json');
-const TOKEN_PATH = path.join(process.cwd(), 'token.json');
+import { saveToken } from '@/lib/youtube/auth';
 
 export async function GET(req: NextRequest) {
-  const { searchParams } = new URL(req.url);
-  const code = searchParams.get('code');
-
+  const code = req.nextUrl.searchParams.get('code');
   if (!code) {
-    return NextResponse.json({ error: 'No code in query' }, { status: 400 });
+    return NextResponse.json({ error: 'No code found' }, { status: 400 });
   }
 
-  const content = fs.readFileSync(CREDENTIALS_PATH, 'utf-8');
-  const credentials = JSON.parse(content);
-  const { client_secret, client_id, redirect_uris } = credentials.web;
+  const client_id = process.env.GOOGLE_CLIENT_ID!;
+  const client_secret = process.env.GOOGLE_CLIENT_SECRET!;
+  const redirect_uri = process.env.GOOGLE_REDIRECT_URI!;
 
-  const oAuth2Client = new google.auth.OAuth2(client_id, client_secret, redirect_uris[0]);
+  const oAuth2Client = new google.auth.OAuth2(client_id, client_secret, redirect_uri);
 
-  try {
-    const { tokens } = await oAuth2Client.getToken(code);
-    oAuth2Client.setCredentials(tokens);
+  const { tokens } = await oAuth2Client.getToken(code);
+  await saveToken(tokens);
 
-    fs.writeFileSync(TOKEN_PATH, JSON.stringify(tokens, null, 2));
-
-    return new NextResponse(
-      `<h1>Authentication berhasil!</h1><p>Token telah disimpan. Anda bisa menutup tab ini.</p>`,
-      { headers: { 'Content-Type': 'text/html' } }
-    );
-  } catch (error) {
-    console.error('Error exchanging code for token:', error);
-    return NextResponse.json({ error: 'Token exchange failed' }, { status: 500 });
-  }
+  return NextResponse.json({ success: true });
 }
