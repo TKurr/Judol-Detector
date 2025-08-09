@@ -58,3 +58,13 @@ https://accounts.google.com/o/oauth2/v2/auth?access_type=offline&scope=https%3A%
 ```bash
 YOUTUBE_API_KEY=XXXXXXXXXXXXXX
 ```
+
+### Jangan lupa bikin .env.local, isinya adalah
+```bash
+YOUTUBE_API_KEY=XXXXXXXXXXXXXX
+GOOGLE_CLIENT_ID=XXXXXXXXXXXXXX
+GOOGLE_CLIENT_SECRET=XXXXXXXXXXXXXX
+GOOGLE_REDIRECT_URI=http://localhost:3000/api/oauth2callback
+```
+
+## Deployed Website Domain : https://judol-detector-tkurr.vercel.app/
