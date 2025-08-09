@@ -19,12 +19,12 @@ export default function CommentCard({
   return (
     <div className="border p-3 rounded-lg mb-3 text-black bg-red-50 border-red-200 break-words max-w-full whitespace-normal overflow-x-auto">
       <div className="text-sm mb-2">{result.comment}</div>
-      <div className="text-xs text-gray-600">
+      <div className="text-xs text-emerald-600">
         Matched
         {result.matchedPattern && (
           <>
             {' — pattern: '}
-            <span className="font-mono text-blue-600">
+            <span className="font-mono text-yellow-600">
               {isRegex ? `[kata][2-3 angka]` : result.matchedPattern}
             </span>
           </>

@@ -14,6 +14,14 @@ export default function Home() {
   const [commentLines, setCommentLines] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
 
+  // paginasi
+  const [currentPage, setCurrentPage] = useState(1);
+  const commentsPerPage = 5;
+  const indexOfLast = currentPage * commentsPerPage;
+  const indexOfFirst = indexOfLast - commentsPerPage;
+  const currentComments = comments.slice(indexOfFirst, indexOfLast);
+  const totalPages = Math.ceil(comments.length / commentsPerPage);
+
   const handleKeywordUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -100,9 +108,9 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen bg-gray-50 p-8">
-      <h1 className="text-3xl font-bold text-center mb-6 text-black">YouTube Comment Judol Detector</h1>
-
+    <main className="min-h-screen p-8 bg-gradient-to-r from-[#2dd4bf]  to-[#1f2937]">
+      <h1 className="text-4xl font-bold text-center mb-12 text-white"> 💸🤑💰💳💲 Judol Detector 💲💳💰🤑💸</h1>
+      <div className="flex flex-row items-center justify-center">
       <div className="max-w-3xl mx-auto space-y-6">
         <input
           type="text"
@@ -113,10 +121,9 @@ export default function Home() {
             const id = extractVideoId(e.target.value);
             if (id) setVideoId(id);
           }}
-          className="w-full p-3 border-2 border-black rounded-md text-black"
+          className="w-full p-3  rounded-md text-black bg-white"
         />
-
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4 border-2 rounded-md p-4 bg-white">
           <input type="file" accept=".txt" id="commentUpload" onChange={handleCommentUpload} className="hidden" />
           <button
             onClick={() => document.getElementById('commentUpload')?.click()}
@@ -124,18 +131,16 @@ export default function Home() {
           >
             Upload Comment File
           </button>
-          <span className="text-sm text-gray-700">{commentLines.length > 0 ? 'Comments uploaded' : 'No comments'}</span>
-        </div>
+          <span className="text-sm text-yellow-700">{commentLines.length > 0 ? 'Comments uploaded' : 'No comments'}</span>
 
         <button
           onClick={handleInsert}
-          className="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 transition"
+          className="w-full bg-emerald-600 text-white py-2 rounded hover:bg-emerald-700 transition"
         >
           Insert Comments
         </button>
-
-        <hr />
-
+      </div>
+      <div className="max-w-3xl mx-auto space-y-6 border-2 rounded-md p-4 bg-white">
         <div className="flex flex-wrap items-center gap-4">
           <input type="file" accept=".txt" id="keywordUpload" onChange={handleKeywordUpload} className="hidden" />
           <button
@@ -144,7 +149,7 @@ export default function Home() {
           >
             Upload Keyword File
           </button>
-          <span className="text-sm text-gray-700">{keywords.length > 0 ? `${keywords.length} keywords` : 'No keywords'}</span>
+          <span className="text-sm text-yellow-700">{keywords.length > 0 ? `${keywords.length} keywords` : 'No keywords'}</span>
         </div>
 
         <AlgorithmBox selected={algorithm} setSelected={setAlgorithm} />
@@ -152,23 +157,44 @@ export default function Home() {
         <div className="flex flex-wrap gap-4">
           <button
             onClick={handleDetect}
-            className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition"
+            className="bg-emerald-600 text-white px-4 py-2 rounded hover:bg-emerald-700 transition"
           >
             {loading ? 'Detecting...' : 'Detect Comments'}
           </button>
           <button
             onClick={handleDelete}
-            className="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition"
+            className="bg-yellow-600 text-white px-4 py-2 rounded hover:bg-yellow-700 transition"
           >
             Delete Comments
           </button>
         </div>
-
+      </div>
+      </div>
         {comments.length > 0 && (
-          <div className="mt-10 grid gap-4 max-w-3xl mx-auto w-auto flex flex-col items-center">
-            {comments.map((comment, i) => (
+          <div className="mt-10 grid gap-4 max-w-3xl mx-auto w-auto flex flex-col items-center bg-white p-4 rounded-lg ">
+            {currentComments.map((comment, i) => (
               <CommentCard key={i} result={comment} algorithm={algorithm} />
             ))}
+
+            <div className="flex gap-4 mt-4 justify-center items-center">
+              <button
+                disabled={currentPage === 1}
+                onClick={() => setCurrentPage(prev => prev - 1)}
+                className="px-3 py-1 bg-emerald-700 rounded disabled:opacity-50"
+              >
+                Prev
+              </button>
+              <span className="text-emerald-700">
+                Page {currentPage} of {totalPages}
+              </span>
+              <button
+                disabled={currentPage === totalPages}
+                onClick={() => setCurrentPage(prev => prev + 1)}
+                className="px-3 py-1 bg-emerald-700 rounded disabled:opacity-50"
+              >
+                Next
+              </button>
+            </div>
           </div>
         )}
       </div>

@@ -20,7 +20,7 @@ export default function AlgorithmBox({ selected, setSelected }: Props) {
             key={algo}
             onClick={() => setSelected(algo)}
             className={`px-4 py-2 rounded ${
-              selected === algo ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700'
+              selected === algo ? 'bg-yellow-600 text-white' : 'bg-gray-200 text-emerald-700'
             }`}
           >
             {algo.toUpperCase()}
